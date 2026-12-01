@@ -11,7 +11,7 @@
 
     <h2>Cadastro de Equipamentos</h2>
 
-    <form action="salvar_equipamento.php" method="post" enctype="multipart/form-data">
+    <form action="salvar_equipamentos.php" method="post" enctype="multipart/form-data">
 
         Nome do equipamento: <br>
         <input type="text" name="nome" maxlength="100" required> <br><br>
