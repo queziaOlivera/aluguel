@@ -33,7 +33,7 @@
     </form>
 
     <br>
-    <a href="listar_equipamentos.php">Ver equipamentos cadastrados</a>
+    <a href="listar_equipamento.php">Ver equipamentos cadastrados</a>
 
 </body>
 
