@@ -63,8 +63,7 @@
             <option value="Atrasado">Atrasado</option>
         </select> <br><br>
 
-        <input type="submit" value="Salvar">
-
+       
     </form>
 </body>
 
