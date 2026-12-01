@@ -4,15 +4,14 @@ require_once "conexao.php";
 $nome = $_POST['nome'];
 $email = $_POST['email'];
 $telefone = $_POST['telefone'];
+$senha = $_POST['senha'];
 
-$sql = "INSERT INTO tb_cliente (nome, email, telefone)
-        VALUES (?, ?, ?)";
+$senha_nova = password_hash($senha, PASSWORD_DEFAULT);
 
-$comando = mysqli_prepare($conexao, $sql);
+$sql = "INSERT INTO tb_cliente (nome, email, telefone, senha)
+VALUES ('$nome', '$email', '$telefone', '$senha_nova')";
 
-mysqli_stmt_bind_param($comando, "sss", $nome, $email, $telefone);
+mysqli_query($conexao, $sql);
 
-mysqli_stmt_execute($comando);
-
-header("Location: listar_cliente.php");
-exit;
+header("Location: index.php");
+?>
