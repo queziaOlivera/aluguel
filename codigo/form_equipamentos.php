@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -5,36 +6,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de Equipamentos</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
 </head>
 
-<body>
+<body class="bg-light">
 
-    <h2>Cadastro de Equipamentos</h2>
+    <div class="container py-5">
 
-    <form action="salvar_equipamentos.php" method="post" enctype="multipart/form-data">
+        <div class="card shadow border-0 mx-auto" style="max-width: 650px;">
 
-        Nome do equipamento: <br>
-        <input type="text" name="nome" maxlength="100" required> <br><br>
+            <div class="card-header text-white text-center py-3" style="background-color: #173b65;">
+                <h2 class="mb-0 text-white">Cadastro de Equipamentos</h2>
+            </div>
 
-        Descrição: <br>
-        <textarea name="descricao" rows="4" cols="40" required></textarea> <br><br>
+            <div class="card-body p-4">
 
-        Valor da diária (R$): <br>
-        <input type="number" name="valor_diaria" step="0.01" min="0" required> <br><br>
+                <form action="salvar_equipamentos.php" method="post" enctype="multipart/form-data">
 
-        Acessórios inclusos: <br>
-        <input type="text" name="acessorios" maxlength="255" placeholder="Ex.: Cabo de força, tripé, case"> <br><br>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nome do equipamento:</label>
+                        <input type="text" name="nome" maxlength="100" class="form-control" required>
+                    </div>
 
-        Foto: <br>
-        <input type="file" name="foto" accept="image/*"> <br><br>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Descrição:</label>
+                        <textarea name="descricao" rows="4" cols="40" class="form-control" required></textarea>
+                    </div>
 
-        <input type="submit" value="Salvar">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Valor da diária (R$):</label>
+                        <input type="number" name="valor_diaria" step="0.01" min="0" class="form-control" required>
+                    </div>
 
-    </form>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Acessórios inclusos:</label>
+                        <input type="text" name="acessorios" maxlength="255" placeholder="Ex.: Cabo de força, tripé, case" class="form-control">
+                    </div>
 
-    <br>
-    <a href="listar_equipamento.php">Ver equipamentos cadastrados</a>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Foto:</label>
+                        <input type="file" name="foto" accept="image/*" class="form-control">
+                    </div>
+
+                    <input type="submit" value="Salvar" class="btn btn-primary w-100">
+
+                </form>
+
+                <div class="text-center mt-4">
+                    <a href="listar_equipamento.php" class="text-decoration-none">
+                        Ver equipamentos cadastrados
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
-
 </html>

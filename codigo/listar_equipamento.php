@@ -1,69 +1,83 @@
 
+<?php
+require_once "conexao.php";
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Equipamentos</title>
+    <title>Lista de Clientes</title>
 
-    <style>
-        div {
-            border-style: solid;
-            padding: 10px;
-        }
-
-        .equipamentos {
-            border-color: blue;
-        }
-
-        .equipamento {
-            border-color: black;
-            margin: 10px;
-        }
-    </style>
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
 </head>
 
-<body>
+<body class="bg-light">
 
-    <h2>Lista de Equipamentos</h2>
+    <div class="container py-5">
 
-    <div class="equipamentos">
+        <h2 class="text-center mb-4" style="color: #173b65;">
+            Lista de Clientes
+        </h2>
+
+        <div class="text-center mb-4">
+            <a href="form_cliente.php" class="btn btn-primary">
+                Cadastrar novo cliente
+            </a>
+        </div>
 
         <?php
-        require_once "conexao.php";
 
-        $sql = "SELECT * FROM tb_equipamento";
+        $sql = "SELECT idcliente, nome, email, telefone FROM tb_cliente";
 
         $comando = mysqli_prepare($conexao, $sql);
 
         mysqli_stmt_execute($comando);
 
-        $resultados = mysqli_stmt_get_result($comando);
+        $resultado = mysqli_stmt_get_result($comando);
 
-        while ($linha = mysqli_fetch_array($resultados)) {
+        while ($cliente = mysqli_fetch_array($resultado)) {
 
-            $idequipamento = $linha['idequipamento'];
-            $nome = $linha['nome'];
-            $descricao = $linha['descricao'];
-            $valor_diaria = $linha['valor_diaria'];
-            $foto = $linha['foto'];
-            $acessorios = $linha['acessorios'];
+            $id = (int) $cliente['idcliente'];
+            $nome = htmlspecialchars($cliente['nome'], ENT_QUOTES, 'UTF-8');
+            $email = htmlspecialchars($cliente['email'], ENT_QUOTES, 'UTF-8');
+            $telefone = htmlspecialchars($cliente['telefone'], ENT_QUOTES, 'UTF-8');
 
-            echo "<div class='equipamento'>";
+        ?>
 
-            echo "<h3>$nome</h3>";
+            <div id="cliente<?= $id ?>" class="card shadow-sm border-0 mb-3">
 
-            echo "<img src='uploads/$foto' width='150'>";
+                <div class="card-body p-4">
 
-            echo "<p>Descrição: $descricao</p>";
+                    <h3 class="card-title mb-3" style="color: #173b65;">
+                        <?= $nome ?>
+                    </h3>
 
-            echo "<p>Valor da diária: R$ $valor_diaria</p>";
+                    <p class="mb-2">
+                        <strong>E-mail:</strong> <?= $email ?>
+                    </p>
 
-            echo "<p>Acessórios: $acessorios</p>";
+                    <p class="mb-3">
+                        <strong>Telefone:</strong> <?= $telefone ?>
+                    </p>
 
-            echo "</div>";
+                    <a href="editar_cliente.php?id=<?= $id ?>" class="btn btn-outline-primary btn-sm">
+                        Editar
+                    </a>
+
+                    <a href="excluir_cliente.php?id=<?= $id ?>"
+                       class="btn btn-outline-danger btn-sm"
+                       onclick="return confirm('Deseja realmente excluir este cliente?')">
+                        Excluir
+                    </a>
+
+                </div>
+            </div>
+
+        <?php
         }
 
         mysqli_stmt_close($comando);
@@ -71,9 +85,7 @@
 
     </div>
 
-    <br>
-
-    <a href="index.php">Voltar ao início</a>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
