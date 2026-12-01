@@ -24,7 +24,7 @@ require_once "conexao.php";
         </h2>
 
         <div class="text-center mb-4">
-            <a href="cadastro_aluguel.php" class="btn btn-primary">
+            <a href="form_alugueis.php" class="btn btn-primary">
                 Cadastrar novo aluguel
             </a>
         </div>
@@ -91,7 +91,7 @@ require_once "conexao.php";
                         Editar
                     </a>
 
-                    <a href="excluir_aluguel.php?id=<?= $id ?>"
+                    <a href="excluir_alugueis.php?id=<?= $id ?>"
                        class="btn btn-outline-danger btn-sm"
                        onclick="return confirm('Deseja realmente excluir este aluguel?')">
                         Excluir

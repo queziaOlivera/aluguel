@@ -58,7 +58,7 @@
                         <h5 class="card-title">Aluguéis</h5>
                         <p class="card-text text-secondary">Gerencie os aluguéis.</p>
                         <a href="form_alugueis.php" class="btn btn-primary">Cadastrar aluguel</a>
-                        <a href="listar_aluguel.php" class="btn btn-outline-primary mt-2">Listar aluguéis</a>
+                        <a href="listar_alugueis.php" class="btn btn-outline-primary mt-2">Listar aluguéis</a>
                     </div>
                 </div>
             </div>

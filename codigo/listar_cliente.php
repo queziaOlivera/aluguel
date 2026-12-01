@@ -68,12 +68,6 @@ require_once "conexao.php";
                         Editar
                     </a>
 
-                    <a href="excluir_cliente.php?id=<?= $id ?>"
-                       class="btn btn-outline-danger btn-sm"
-                       onclick="return confirm('Deseja realmente excluir este cliente?')">
-                        Excluir
-                    </a>
-
                 </div>
             </div>
 

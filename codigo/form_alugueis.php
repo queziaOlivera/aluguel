@@ -103,7 +103,7 @@
                 </form>
 
                 <div class="text-center mt-4">
-                    <a href="listar_aluguel.php" class="text-decoration-none">
+                    <a href="listar_alugueis.php" class="text-decoration-none">
                         Ver aluguéis cadastrados
                     </a>
                 </div>
