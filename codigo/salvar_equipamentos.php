@@ -31,6 +31,6 @@ mysqli_stmt_bind_param(
 
 mysqli_stmt_execute($comando);
 
-header("Location: listar_equipamentos.php");
+header("Location: listar_equipamento.php");
 exit;
 ?>
