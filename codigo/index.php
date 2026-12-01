@@ -1,22 +1,21 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Aluguel</title>
+    <title>Login</title>
 </head>
-
 <body>
 
-    <h2>Sistema de Aluguel</h2>
+<form action="verificar_login.php" method="POST">
+    Email: <br>
+    <input type="email" name="email" required> <br><br>
 
-    <ul>
-        <li><a href="form_cliente.php">Cadastro de clientes</a></li>
-        <li><a href="listar_cliente.php">Listagem de clientes</a></li>
-    </ul>
+    Senha: <br>
+    <input type="password" name="senha" required> <br><br>
+
+    <input type="submit" name="entrar" value="Entrar">
+</form>
 
 </body>
-
 </html>
