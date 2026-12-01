@@ -1,3 +1,4 @@
+
 <?php
 require_once "conexao.php";
 ?>
@@ -34,7 +35,11 @@ require_once "conexao.php";
             INNER JOIN tb_equipamento e ON a.idequipamento = e.idequipamento
             ORDER BY a.idaluguel DESC";
 
-    $resultado = mysqli_query($conexao, $sql);
+    $comando = mysqli_prepare($conexao, $sql);
+
+    mysqli_stmt_execute($comando);
+
+    $resultado = mysqli_stmt_get_result($comando);
 
     while ($aluguel = mysqli_fetch_array($resultado)) {
 
@@ -86,6 +91,8 @@ require_once "conexao.php";
 
     <?php
     }
+
+    mysqli_stmt_close($comando);
     ?>
 
 </body>

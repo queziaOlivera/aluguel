@@ -24,7 +24,11 @@ require_once "conexao.php";
 
     $sql = "SELECT idcliente, nome, email, telefone FROM tb_cliente";
 
-    $resultado = mysqli_query($conexao, $sql);
+    $comando = mysqli_prepare($conexao, $sql);
+
+    mysqli_stmt_execute($comando);
+
+    $resultado = mysqli_stmt_get_result($comando);
 
     while ($cliente = mysqli_fetch_array($resultado)) {
 
@@ -60,6 +64,8 @@ require_once "conexao.php";
 
     <?php
     }
+
+    mysqli_stmt_close($comando);
     ?>
 
 </body>
